@@ -7,66 +7,63 @@
   <meta name="description" content="Evgeny Alimpiev — Music Production">
   <title>Evgeny Alimpiev — Music Production</title>
   <style>
-    :root { color-scheme: dark; --violet: #b34cff; --pink: #ed79ff; }
     * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; background: #07030d; }
-    body { min-height: 100svh; display: grid; place-items: center; overflow: hidden; }
+    html, body {
+      width: 100%; min-height: 100%; margin: 0;
+      background: #000; color: #fff;
+    }
+    body {
+      min-height: 100svh; display: grid; place-items: center;
+      overflow: hidden;
+    }
+    /* Keep the approved artwork in its original 16:9 composition.
+       On portrait phones it scales down with black letterboxing instead of cropping. */
     .stage {
       position: relative; isolation: isolate; overflow: hidden;
-      width: min(100vw, 177.7778svh); aspect-ratio: 16 / 9;
-      max-height: 100svh; background:
-        radial-gradient(ellipse at 50% 40%, rgba(132,40,190,.26), transparent 40%),
-        radial-gradient(ellipse at 8% 90%, rgba(92,22,158,.32), transparent 42%),
-        radial-gradient(ellipse at 100% 12%, rgba(67,21,122,.32), transparent 40%),
-        #07030d;
+      width: min(100vw, 177.7778svh);
+      aspect-ratio: 16 / 9;
+      background: #07030d;
     }
-    .stage::before, .stage::after {
-      content: ""; position: absolute; z-index: -1; pointer-events: none;
-      width: 110%; height: 52%; left: -5%; border: 1px solid rgba(190,91,255,.38);
-      border-radius: 50%; filter: blur(2px);
-      box-shadow: 0 0 26px rgba(164,57,255,.42), inset 0 0 34px rgba(151,52,255,.18);
-    }
-    .stage::before { top: -27%; transform: rotate(-7deg); }
-    .stage::after { bottom: -33%; transform: rotate(5deg); }
     .artwork {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      display: block; object-fit: cover; object-position: center;
+      position: absolute; inset: 0;
+      display: block; width: 100%; height: 100%;
+      object-fit: contain; object-position: center;
     }
-    .vignette {
-      position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(180deg, rgba(5,2,10,.08), transparent 38%, rgba(5,2,10,.08));
-    }
+    /* The Play control is the only interactive element.
+       Audio is intentionally not connected in this first visual preview. */
     .play-hit {
-      position: absolute; left: 50%; top: 91.3%; width: 12%; aspect-ratio: 1;
-      transform: translate(-50%, -50%); border: 0; border-radius: 50%;
-      background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent;
+      position: absolute; left: 50%; top: 91.3%;
+      width: 12%; aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border: 0; border-radius: 50%;
+      background: transparent; cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
-    .play-hit:focus-visible { outline: 2px solid #f0c4ff; outline-offset: 5px; }
+    .play-hit:focus-visible {
+      outline: 2px solid #f0c4ff; outline-offset: 5px;
+    }
     .status {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
     }
-    @media (max-aspect-ratio: 4/5) {
-      .stage { width: 100vw; aspect-ratio: 9 / 16; max-height: 100svh; }
-      .artwork { object-fit: cover; object-position: 50% 42%; }
-      .play-hit { top: 91%; width: 19%; }
+    @media (max-width: 600px) {
+      .play-hit { width: 14%; }
     }
-    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; }
+    }
   </style>
 </head>
 <body>
   <main class="stage" aria-label="Evgeny Alimpiev Music Production">
-    <img class="artwork" src="assets/hero-reference.webp" alt="Evgeny Alimpiev — Music Production">
-    <div class="vignette" aria-hidden="true"></div>
-    <button class="play-hit" id="play" type="button" aria-label="Music coming soon"></button>
-    <span class="status" id="status" aria-live="polite">Music coming soon</span>
+    <img class="artwork" src="assets/hero-reference.webp" alt="Evgeny Alimpiev">
+    <button class="play-hit" id="play" type="button" aria-label="Play"></button>
+    <span class="status" id="status" aria-live="polite">Music will be available soon</span>
   </main>
   <script>
-    const button = document.getElementById('play');
-    const status = document.getElementById('status');
-    button.addEventListener('click', () => {
-      status.textContent = 'Music coming soon';
-      button.setAttribute('aria-label', 'Music coming soon');
+    document.getElementById('play').addEventListener('click', () => {
+      document.getElementById('status').textContent = 'Music will be available soon';
     });
   </script>
 </body>
