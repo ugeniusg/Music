@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08030f">
+  <meta name="description" content="Evgeny Alimpiev — Music Production">
+  <title>Evgeny Alimpiev — Music Production</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; background: #08030f; }
+    body { min-height: 100svh; display: grid; place-items: center; overflow: hidden; }
+    .stage {
+      position: relative;
+      width: min(100vw, 177.7778vh);
+      width: min(100vw, 177.7778svh);
+      aspect-ratio: 16 / 9;
+      max-height: 100svh;
+    }
+    .artwork { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .play-hit {
+      position: absolute;
+      left: 50%; top: 91.3%;
+      width: 12%; aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border: 0; border-radius: 50%;
+      background: transparent; cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .play-hit:focus-visible { outline: 2px solid #e8baff; outline-offset: 5px; }
+    .status {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="Evgeny Alimpiev Music Production">
+    <img class="artwork" src="assets/hero-reference.webp" alt="Evgeny Alimpiev — Music Production">
+    <button class="play-hit" id="play" type="button" aria-label="Play music" aria-pressed="false"></button>
+    <span class="status" id="status" aria-live="polite">Ready to play</span>
+    <audio id="music" preload="none" src="assets/music.mp3"></audio>
+  </main>
+  <script>
+    const button = document.getElementById('play');
+    const audio = document.getElementById('music');
+    const status = document.getElementById('status');
+    button.addEventListener('click', async () => {
+      if (audio.paused) {
+        try {
+          await audio.play();
+          button.setAttribute('aria-label', 'Stop music');
+          button.setAttribute('aria-pressed', 'true');
+          status.textContent = 'Playing';
+        } catch (error) {
+          status.textContent = 'Music is not available yet';
+        }
+      } else {
+        audio.pause();
+        audio.currentTime = 0;
+        button.setAttribute('aria-label', 'Play music');
+        button.setAttribute('aria-pressed', 'false');
+        status.textContent = 'Stopped';
+      }
+    });
+    audio.addEventListener('ended', () => {
+      button.setAttribute('aria-label', 'Play music');
+      button.setAttribute('aria-pressed', 'false');
+      status.textContent = 'Playback finished';
+    });
+  </script>
+</body>
+</html>
