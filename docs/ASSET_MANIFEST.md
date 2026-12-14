@@ -1,9 +1,37 @@
-# Asset manifest
+# Asset manifest — Evgeny Alimpiev Music Production
 
-| File | Bytes | Role |
-|---|---:|---|
-| `assets/hero-reference.png` | 46,728 | User-supplied visual |
-| `assets/still-water.wav` | 23,056,906 | User-supplied audio master |
-| `assets/still-water.mp3` | 480,428 | Web playback derivative |
+Updated: 2026-12-14
+Repository: `ugeniusg/Music`
+Working branch: `preview/site-manager-foundation`
 
-WAV remains the master. Preserve originals byte-for-byte. SHA-256 values are recorded in the downloadable project package; recompute after binary upload to confirm the remote copies.
+## Approved hero master
+
+| Field | Verified value |
+|---|---|
+| Working-session filename | `a_high_quality_vibrant_digital_poster_wallpaper_s.png` |
+| Format | PNG |
+| Dimensions | 1672 × 941 px |
+| File size | 1,831,132 bytes |
+| SHA-256 | `0cbc163e5f59dd651298fadfadc4002d74c53951d3793753dab19e7ea72a9781` |
+| Intended use | Responsive website hero |
+| Approved composition | No circular halo around the head; purple light waves, portrait, “EVGENY ALIMPIEV”, “MUSIC PRODUCTION”, integrated Play symbol. |
+
+The PNG master is present in the current working session. It must remain byte-for-byte unchanged. CSS should scale it responsively without cropping or stretching. Any web-optimized derivative must be separately named, generated from this master, and visually checked. Never replace the master with a screenshot, regenerated image, or a chat thumbnail.
+
+## Repository state verified
+
+The current branch contains only `assets/hero-reference.webp` in `assets/`:
+- 6,390 bytes according to GitHub directory metadata;
+- Git blob SHA `fc6c33ed025455e55477b0c36bfcb8645f482c93`.
+
+This small WebP is **not** the approved PNG master.
+
+An older version of this manifest mentioned `assets/hero-reference.png`, `assets/still-water.wav`, and `assets/still-water.mp3`. Those entries are not present in the current branch's `assets/` directory and the audio paths were not found at the checked locations. Treat those earlier rows as stale, not as proof that the files are available.
+
+## Audio / Play control
+
+No approved audio master has yet been verified in the current repository. Do not show a fake success state or claim that Play works until the exact approved audio file is located, uploaded, and checked. Record its filename, MIME type, byte size, duration, sample rate, and SHA-256 before wiring the player.
+
+## Publication state and limitation
+
+The local PNG's dimensions, byte size, and SHA-256 have been verified. The available connected GitHub and Cloudflare actions in this session do not provide a direct binary upload from the working filesystem. Therefore the master has **not** been published to GitHub or R2 yet. Do not claim the preview is using the full-quality master until a remote copy exists and its bytes/hash are verified.
