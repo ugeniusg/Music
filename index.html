@@ -40,34 +40,13 @@
     <img class="artwork" src="assets/hero-reference.webp" alt="Evgeny Alimpiev — Music Production">
     <button class="play-hit" id="play" type="button" aria-label="Play music" aria-pressed="false"></button>
     <span class="status" id="status" aria-live="polite">Ready to play</span>
-    <audio id="music" preload="none" src="assets/music.mp3"></audio>
-  </main>
+</main>
   <script>
     const button = document.getElementById('play');
-    const audio = document.getElementById('music');
     const status = document.getElementById('status');
-    button.addEventListener('click', async () => {
-      if (audio.paused) {
-        try {
-          await audio.play();
-          button.setAttribute('aria-label', 'Stop music');
-          button.setAttribute('aria-pressed', 'true');
-          status.textContent = 'Playing';
-        } catch (error) {
-          status.textContent = 'Music is not available yet';
-        }
-      } else {
-        audio.pause();
-        audio.currentTime = 0;
-        button.setAttribute('aria-label', 'Play music');
-        button.setAttribute('aria-pressed', 'false');
-        status.textContent = 'Stopped';
-      }
-    });
-    audio.addEventListener('ended', () => {
-      button.setAttribute('aria-label', 'Play music');
-      button.setAttribute('aria-pressed', 'false');
-      status.textContent = 'Playback finished';
+    button.addEventListener('click', () => {
+      status.textContent = 'Music coming soon';
+      button.setAttribute('aria-label', 'Music coming soon');
     });
   </script>
 </body>
