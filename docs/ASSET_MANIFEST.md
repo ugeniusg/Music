@@ -16,7 +16,7 @@ Working branch: `preview/site-manager-foundation`
 | Intended use | Responsive website hero |
 | Approved composition | No circular halo around the head; purple light waves, portrait, “EVGENY ALIMPIEV”, “MUSIC PRODUCTION”, integrated Play symbol. |
 
-The PNG master is present in the current working session. It must remain byte-for-byte unchanged. CSS should scale it responsively without cropping or stretching. Any web-optimized derivative must be separately named, generated from this master, and visually checked. Never replace the master with a screenshot, regenerated image, or a chat thumbnail.
+The PNG master is stored persistently in ChatGPT Library at `/Alimpiev/Music Production/Original Masters/evgeny-alimpiev-hero-master.png` and was materialized from the exact conversation upload for verification. It must remain byte-for-byte unchanged. CSS should scale it responsively without cropping or stretching. Any web-optimized derivative must be separately named, generated from this master, and visually checked. Never replace the master with a screenshot, regenerated image, or a chat thumbnail.
 
 ## Repository state verified
 
@@ -34,4 +34,4 @@ No approved audio master has yet been verified in the current repository. Do not
 
 ## Publication state and limitation
 
-The local PNG's dimensions, byte size, and SHA-256 have been verified. The available connected GitHub and Cloudflare actions in this session do not provide a direct binary upload from the working filesystem. Therefore the master has **not** been published to GitHub or R2 yet. Do not claim the preview is using the full-quality master until a remote copy exists and its bytes/hash are verified.
+The PNG is persistently archived in ChatGPT Library and its dimensions, byte size, and SHA-256 have been verified. A dedicated Cloudflare R2 bucket `alimpiev-media` and public asset domain `assets.alimpiev.com` have been provisioned, but the master has **not yet** been uploaded to R2. Do not claim the website is using the full-quality master until a remote R2 copy exists and its bytes/hash are verified.
