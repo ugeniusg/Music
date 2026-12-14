@@ -2,42 +2,44 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07030d">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05020b">
   <meta name="description" content="Evgeny Alimpiev — Music Production">
   <title>Evgeny Alimpiev — Music Production</title>
   <style>
+    :root { color-scheme: dark; }
     * { box-sizing: border-box; }
     html, body {
-      width: 100%; min-height: 100%; margin: 0;
-      background: #000; color: #fff;
+      width: 100%; height: 100%; min-height: 100%;
+      margin: 0; background: #05020b; color: #fff;
     }
     body {
-      min-height: 100svh; display: grid; place-items: center;
+      min-height: 100svh; min-height: 100dvh;
+      display: grid; place-items: center;
       overflow: hidden;
     }
-    /* Keep the approved artwork in its original 16:9 composition.
-       On portrait phones it scales down with black letterboxing instead of cropping. */
+    /* Keep the complete approved 16:9 artwork visible.
+       Never stretch, crop, or enlarge beyond its native composition. */
     .stage {
       position: relative; isolation: isolate; overflow: hidden;
-      width: min(100vw, 177.7778svh);
+      width: min(100vw, 177.7778svh, 177.7778dvh);
       aspect-ratio: 16 / 9;
-      background: #07030d;
+      max-height: 100svh; max-height: 100dvh;
+      background: #080311;
     }
     .artwork {
       position: absolute; inset: 0;
       display: block; width: 100%; height: 100%;
       object-fit: contain; object-position: center;
+      image-rendering: auto;
     }
-    /* The Play control is the only interactive element.
-       Audio is intentionally not connected in this first visual preview. */
     .play-hit {
-      position: absolute; left: 50%; top: 91.3%;
+      position: absolute; left: 50%; top: 84.5%;
       width: 12%; aspect-ratio: 1;
       transform: translate(-50%, -50%);
       border: 0; border-radius: 50%;
-      background: transparent; cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
+      padding: 0; background: transparent;
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
     }
     .play-hit:focus-visible {
       outline: 2px solid #f0c4ff; outline-offset: 5px;
@@ -48,22 +50,23 @@
       clip: rect(0,0,0,0); white-space: nowrap; border: 0;
     }
     @media (max-width: 600px) {
-      .play-hit { width: 14%; }
+      .play-hit { width: 13%; }
     }
     @media (prefers-reduced-motion: reduce) {
-      * { scroll-behavior: auto !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
   <main class="stage" aria-label="Evgeny Alimpiev Music Production">
-    <img class="artwork" src="assets/hero-reference.webp" alt="Evgeny Alimpiev">
+    <img class="artwork" src="assets/hero-reference.webp?v=20261214-2"
+         alt="Evgeny Alimpiev — Music Production" fetchpriority="high" decoding="async">
     <button class="play-hit" id="play" type="button" aria-label="Play"></button>
-    <span class="status" id="status" aria-live="polite">Music will be available soon</span>
+    <span class="status" id="status" aria-live="polite">Music will be added soon</span>
   </main>
   <script>
     document.getElementById('play').addEventListener('click', () => {
-      document.getElementById('status').textContent = 'Music will be available soon';
+      document.getElementById('status').textContent = 'Music will be added soon';
     });
   </script>
 </body>
